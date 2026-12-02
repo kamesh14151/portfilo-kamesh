@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works • Portfolio</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo/AJ.jpg">
+  <link rel="apple-touch-icon" href="assets/logo/AJ.jpg">
+  <meta name="description" content="Works showcase by KAMESH RAVICHANDRAN." />
+  <meta property="og:title" content="Works • Portfolio" />
+  <meta property="og:description" content="Explore works by KAMESH RAVICHANDRAN." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Concert+One&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0d0d1a;
+      --bg-secondary-color: #1c1c2b;
+      --font-color: #e5e5e5;
+      --primary-color: #8A2BE2;
+      --secondary-color: #4682B4;
+      --card-bg-color: rgba(24, 24, 38, 0.6);
+      --shadow-color: rgba(0, 0, 0, 0.4);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --nav-height: 70px;
+      --accent-color: #64ffda;
+      --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f5f5f7;
+      --bg-secondary-color: #ffffff;
+      --font-color: #1d1d1f;
+      --primary-color: #7A28C2;
+      --secondary-color: #007AFF;
+      --card-bg-color: rgba(255, 255, 255, 0.6);
+      --shadow-color: rgba(0, 0, 0, 0.05);
+      --border-color: rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--font-color);
+      transition: background-color 0.3s, color 0.3s;
+      line-height: 1.7;
+      font-size: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    body.nav-open {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+    }
+
+    .navbar .container,
+    footer .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .skip-to-content {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--primary-color);
+      color: white;
+      padding: 8px;
+      z-index: 10000;
+    }
+
+    .skip-to-content:focus {
+      top: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: rgba(13, 13, 26, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    [data-theme="light"] .navbar {
+      background: rgba(245, 245, 247, 0.75);
+    }
+
+    .navbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--font-color);
+    }
+
+    .brand img {
+      height: 40px;
+      width: 40px;
+      margin-right: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-color);
+      box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+    }
+
+    .wordmark span {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .wordmark small {
+      display: block;
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .navlinks-desktop {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .navlinks-desktop a {
+      color: var(--font-color);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 8px 4px;
+      position: relative;
+      transition: opacity 0.3s;
+      opacity: 0.8;
+    }
+
+    .navlinks-desktop a:hover {
+      opacity: 1;
+    }
+
+    .navlinks-desktop a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .navlinks-desktop a:hover::after,
+    .navlinks-desktop a.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .navlinks-desktop a.active {
+      opacity: 1;
+      font-weight: 700;
+    }
+
+    .hamburger-toggle {
+      display: none;
+      position: relative;
+      z-index: 1002;
+      background: none;
+      border: none;
+      color: var(--font-color);
+      font-size: 24px;
+      cursor: pointer;
+      width: 50px;
+      height: 50px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .hamburger-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .toggle {
+      background: var(--bg-secondary-color);
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 12px var(--primary-color);
+    }
+
+    /* Mobile Navigation */
+    .navlinks-mobile {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      max-width: 85vw;
+      height: 100vh;
+      background: rgba(13, 13, 26, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      transition: right 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 1001;
+      padding: 60px 20px 20px;
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .navlinks-mobile.active {
+      right: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: rotate(90deg);
+    }
+
+    .navlinks-mobile a {
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      width: 80%;
+      justify-content: flex-start;
+      transition: transform 0.3s ease, color 0.3s;
+    }
+
+    .navlinks-mobile a.active {
+      color: var(--accent-color);
+      font-weight: bold;
+      background: rgba(100, 255, 218, 0.1);
+    }
+
+    .navlinks-mobile i {
+      font-size: 24px;
+      width: 30px;
+      text-align: center;
+    }
+
+    /* Caveman 404 Scene */
+    .caveman-scene {
+      flex: 1;
+      position: relative;
+      background-color: #FF7F2E;
+      font-family: 'Concert One', cursive;
+      overflow: hidden;
+      min-height: 540px;
+      isolation: isolate;
+    }
+
+    .caveman-scene .text {
+      left: 50%;
+      position: absolute;
+      top: 40%;
+      transform: translate(-50%, -50%);
+      color: rgba(19, 36, 44, 0.1);
+      font-size: 24em;
+      line-height: 1;
+      text-align: center;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .caveman-scene .container {
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      height: 300px;
+      width: 500px;
+    }
+
+    .caveman-scene .container::after {
+      position: absolute;
+      content: "";
+      background-color: rgba(19, 36, 44, 0.1);
+      border-radius: 12px;
+      bottom: 40px;
+      height: 12px;
+      left: 80px;
+      width: 350px;
+      z-index: -1;
+      animation: shadow-anima 1.2s infinite cubic-bezier(.55, .01, .16, 1.34);
+      animation-delay: 0.1s;
+    }
+
+    /* Caveman */
+    .caveman {
+      height: 300px;
+      position: absolute;
+      width: 250px;
+    }
+
+    .caveman:nth-child(1) {
+      right: 20px;
+    }
+
+    .caveman:nth-child(2) {
+      left: 20px;
+      transform: rotateY(180deg);
+    }
+
+    .head {
+      position: absolute;
+      background-color: #13242C;
+      border-radius: 50px;
+      height: 140px;
+      left: 60px;
+      top: 25px;
+      width: 65px;
+    }
+
+    .head::after,
+    .head::before {
+      content: "";
+      position: absolute;
+      background-color: #13242C;
+      border-radius: 10px;
+      height: 20px;
+      width: 7px;
+    }
+
+    .head::after {
+      left: 35px;
+      top: -8px;
+      transform: rotate(20deg);
+    }
+
+    .head::before {
+      left: 30px;
+      top: -8px;
+      transform: rotate(-20deg);
+    }
+
+    .head .eye {
+      left: 45%;
+      position: absolute;
+      transform: translateX(-50%);
+      background-color: #EAB08C;
+      border-radius: 50px;
+      height: 16px;
+      top: 40px;
+      width: 48px;
+    }
+
+    .head .eye::after,
+    .head .eye::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #13242C;
+      border-radius: 50%;
+      height: 5px;
+      width: 5px;
+    }
+
+    .head .eye::after {
+      left: 5px;
+    }
+
+    .head .eye::before {
+      right: 9px;
+    }
+
+    .head .eye .nose {
+      left: 45%;
+      position: absolute;
+      top: 12px;
+      transform: translate(-50%, -50%);
+      background-color: #D9766C;
+      border-left: 8px solid rgba(19, 36, 44, 0.1);
+      border-radius: 10px;
+      box-sizing: border-box;
+      height: 35px;
+      width: 15px;
+    }
+
+    .shape {
+      left: 50%;
+      position: absolute;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      height: 140px;
+      overflow: hidden;
+      top: 70px;
+      width: 140px;
+    }
+
+    .shape .circle {
+      position: absolute;
+      border-radius: 50%;
+      height: 60px;
+      width: 60px;
+    }
+
+    .shape .circle::after,
+    .shape .circle::before {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      height: 20px;
+      width: 20px;
+    }
+
+    .shape .circle::after {
+      left: 50px;
+      top: 10px;
+    }
+
+    .shape .circle::before {
+      left: 60px;
+      top: 45px;
+    }
+
+    .shape .circle:nth-child(1) {
+      left: -12px;
+      top: 80px;
+    }
+
+    .shape .circle:nth-child(2) {
+      right: 10px;
+      top: 0px;
+      transform: rotate(90deg);
+    }
+
+    .shape .circle:nth-child(2)::after {
+      left: 65px;
+      top: 10px;
+    }
+
+    .shape .circle:nth-child(2)::before {
+      display: none;
+    }
+
+    .caveman:nth-child(1) .shape {
+      background-color: #D13433;
+    }
+
+    .caveman:nth-child(1) .shape .circle,
+    .caveman:nth-child(1) .shape .circle::after,
+    .caveman:nth-child(1) .shape .circle::before {
+      background-color: #932422;
+    }
+
+    .caveman:nth-child(2) .shape {
+      background-color: #932422;
+    }
+
+    .caveman:nth-child(2) .shape .circle,
+    .caveman:nth-child(2) .shape .circle::after,
+    .caveman:nth-child(2) .shape .circle::before {
+      background-color: #D13433;
+    }
+
+    .arm-right {
+      position: absolute;
+      background-color: #EAB08C;
+      border-left: 8px solid rgba(19, 36, 44, 0.1);
+      border-radius: 50px;
+      box-sizing: border-box;
+      height: 180px;
+      left: 135px;
+      top: 80px;
+      transform-origin: 30px 30px;
+      width: 60px;
+      z-index: 1;
+    }
+
+    .arm-right .club {
+      position: absolute;
+      border-bottom: 110px solid #601513;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      height: 0;
+      left: -60px;
+      top: 120px;
+      transform: rotate(70deg);
+      width: 20px;
+    }
+
+    .arm-right .club::after,
+    .arm-right .club::before {
+      position: absolute;
+      content: "";
+      background-color: #601513;
+      border-radius: 50%;
+      left: 0;
+    }
+
+    .arm-right .club::after {
+      height: 20px;
+      width: 20px;
+      top: -10px;
+    }
+
+    .arm-right .club::before {
+      height: 40px;
+      width: 40px;
+      left: -10px;
+      top: 90px;
+    }
+
+    .leg {
+      position: absolute;
+      border-radius: 10px;
+      height: 55px;
+      top: 200px;
+      width: 10px;
+    }
+
+    .leg::after {
+      position: absolute;
+      content: "";
+      border-radius: 50%;
+      height: 10px;
+      left: -5px;
+      top: 15px;
+      width: 10px;
+    }
+
+    .leg .foot {
+      position: absolute;
+      border-radius: 25px 25px 0 0;
+      height: 25px;
+      left: -38px;
+      top: 30px;
+      width: 50px;
+    }
+
+    .leg .foot::after,
+    .leg .foot::before,
+    .leg .foot .fingers,
+    .leg .foot .fingers::after {
+      position: absolute;
+      background-color: #EAB08C;
+      border-radius: 50%;
+      bottom: 0px;
+      height: 15px;
+      transform-origin: bottom;
+      width: 15px;
+    }
+
+    .leg .foot::after {
+      left: -6px;
+      content: "";
+    }
+
+    .leg .foot::before {
+      left: 8px;
+      transform: scale(0.6);
+      content: "";
+    }
+
+    .leg .foot .fingers {
+      left: 15px;
+      transform: scale(0.6);
+    }
+
+    .leg .foot .fingers::after {
+      left: 11px;
+      content: "";
+    }
+
+    .leg:nth-child(1) {
+      background-color: #B2524D;
+      left: 95px;
+    }
+
+    .leg:nth-child(1)::after {
+      background-color: #B2524D;
+    }
+
+    .leg:nth-child(1) .foot,
+    .leg:nth-child(1) .foot::after {
+      background-color: #B2524D;
+    }
+
+    .leg:nth-child(1) .foot::before {
+      display: none;
+    }
+
+    .leg:nth-child(2) {
+      background-color: #D9766C;
+      left: 115px;
+    }
+
+    .leg:nth-child(2)::after {
+      background-color: #D9766C;
+    }
+
+    .leg:nth-child(2) .foot {
+      background-color: #D9766C;
+    }
+
+    /* Animations */
+    .caveman:nth-child(1) .arm-right {
+      animation: arm-anima 1.2s infinite cubic-bezier(.55, .01, .16, 1.34);
+    }
+
+    .caveman:nth-child(2) .arm-right {
+      animation: arm-anima 1.2s infinite cubic-bezier(.55, .01, .16, 1.34);
+      animation-delay: 0.6s;
+    }
+
+    @keyframes arm-anima {
+      0% {
+        transform: rotate(0);
+      }
+      100% {
+        transform: rotate(-360deg);
+      }
+    }
+
+    .caveman:nth-child(2) .head {
+      animation: head-anima 1.2s infinite cubic-bezier(.55, .01, .16, 1.34);
+    }
+
+    .caveman:nth-child(1) .head {
+      animation: head-anima 1.2s infinite cubic-bezier(.55, .01, .16, 1.34);
+      animation-delay: 0.6s;
+    }
+
+    @keyframes head-anima {
+      0% {
+        top: 25px;
+      }
+      42% {
+        top: 25px;
+      }
+      45% {
+        top: 50px;
+      }
+      100% {
+        top: 25px;
+      }
+    }
+
+    .caveman:nth-child(2) .eye::after,
+    .caveman:nth-child(2) .eye::before {
+      animation: eye-anima 1.2s infinite cubic-bezier(.55, .01, .16, 1.34);
+    }
+
+    .caveman:nth-child(1) .eye::after,
+    .caveman:nth-child(1) .eye::before {
+      animation: eye-anima 1.2s infinite cubic-bezier(.55, .01, .16, 1.34);
+      animation-delay: 0.6s;
+    }
+
+    @keyframes eye-anima {
+      0% {
+        height: 5px;
+      }
+      42% {
+        height: 5px;
+      }
+      45% {
+        height: 1px;
+      }
+      100% {
+        height: 5px;
+      }
+    }
+
+    @keyframes shadow-anima {
+      0% {
+        width: 350px;
+        left: 80px;
+      }
+      25% {
+        width: 450px;
+        left: 80px;
+      }
+      50% {
+        width: 350px;
+        left: 80px;
+      }
+      75% {
+        width: 450px;
+        left: 0px;
+      }
+      100% {
+        width: 350px;
+        left: 80px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card-bg-color);
+      color: var(--font-color);
+      text-decoration: none;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-5px) rotate(15deg);
+      background: var(--gradient);
+      color: white;
+    }
+
+    @media (max-width: 850px) {
+      .navlinks-desktop {
+        display: none;
+      }
+
+      .hamburger-toggle {
+        display: flex;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .caveman-scene .text {
+        font-size: 14em;
+      }
+
+      .caveman-scene .container {
+        transform: translate(-50%, -50%) scale(0.68);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main-content" class="skip-to-content">Skip to Main Content</a>
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/AJ.jpg" alt="Portfolio Logo" loading="lazy" onerror="this.style.display='none'">
+        <div class="wordmark"><span>KAMESH&nbsp;RAVICHANDRAN'S</span><small>PORTFOLIO</small></div>
+      </a>
+      <div class="navlinks-desktop">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="works.html" class="active">Works</a>
+        <a href="certificates.html">Certificates</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-controls">
+        <button class="toggle" aria-label="Toggle theme">☀️/🌙</button>
+        <button class="hamburger hamburger-toggle" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="navlinks-mobile">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Menu -->
+  <div class="navlinks-mobile" id="navlinks-mobile">
+    <button class="close-btn" aria-label="Close navigation menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="index.html"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="projects.html"><i class="fa-solid fa-layer-group"></i>Projects</a>
+    <a href="works.html" class="active"><i class="fa-solid fa-briefcase"></i>Works</a>
+    <a href="certificates.html"><i class="fa-solid fa-certificate"></i>Certificates</a>
+    <a href="about.html"><i class="fa-solid fa-user"></i>About</a>
+    <a href="contact.html"><i class="fa-solid fa-envelope"></i>Contact</a>
+  </div>
+
+  <main id="main-content" class="caveman-scene">
+    <div class="text"><p>404</p></div>
+    <div class="container">
+      <!-- caveman left -->
+      <div class="caveman">
+        <div class="leg">
+          <div class="foot"><div class="fingers"></div></div>
+        </div>
+        <div class="leg">
+          <div class="foot"><div class="fingers"></div></div>
+        </div>
+        <div class="shape">
+          <div class="circle"></div>
+          <div class="circle"></div>
+        </div>
+        <div class="head">
+          <div class="eye"><div class="nose"></div></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="arm-right"><div class="club"></div></div>
+      </div>
+      <!-- caveman right -->
+      <div class="caveman">
+        <div class="leg">
+          <div class="foot"><div class="fingers"></div></div>
+        </div>
+        <div class="leg">
+          <div class="foot"><div class="fingers"></div></div>
+        </div>
+        <div class="shape">
+          <div class="circle"></div>
+          <div class="circle"></div>
+        </div>
+        <div class="head">
+          <div class="eye"><div class="nose"></div></div>
+          <div class="mouth"></div>
+        </div>
+        <div class="arm-right"><div class="club"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="small">© <span id="year"></span> Portfolio • Designed & Developed with ❤️ by KAMESH RAVICHANDRAN
+      </div>
+      <div class="social-icons">
+        <a href="https://github.com/kamesh14151" target="_blank" rel="noopener" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/kamesh-aj-9723b6326" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="mailto:kamesh14151@gmail.com" aria-label="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const themeToggleButton = document.querySelector('.toggle');
+      const currentTheme = localStorage.getItem('theme');
+      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+      if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+      } else if (prefersDarkScheme.matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+
+      themeToggleButton.addEventListener('click', () => {
+        const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+      });
+
+      const hamburger = document.querySelector('.hamburger-toggle');
+      const mobileNav = document.getElementById('navlinks-mobile');
+      const hamburgerIcon = hamburger.querySelector('i');
+      const closeBtn = document.querySelector('.close-btn');
+      let scrollPosition = 0;
+
+      hamburger.addEventListener('click', () => {
+        const isActive = mobileNav.classList.toggle('active');
+        hamburger.classList.toggle('active');
+        hamburger.setAttribute('aria-expanded', isActive);
+
+        if (isActive) {
+          scrollPosition = window.pageYOffset;
+          document.body.classList.add('nav-open');
+          hamburgerIcon.className = 'fa-solid fa-xmark';
+        } else {
+          document.body.classList.remove('nav-open');
+          window.scrollTo(0, scrollPosition);
+          hamburgerIcon.className = 'fa-solid fa-bars';
+        }
+      });
+
+      const closeMenu = () => {
+        mobileNav.classList.remove('active');
+        hamburger.classList.remove('active');
+        document.body.classList.remove('nav-open');
+        window.scrollTo(0, scrollPosition);
+        hamburgerIcon.className = 'fa-solid fa-bars';
+        hamburger.setAttribute('aria-expanded', 'false');
+      };
+
+      closeBtn.addEventListener('click', closeMenu);
+      mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('click', (e) => {
+        if (mobileNav.classList.contains('active') && !mobileNav.contains(e.target) && !hamburger.contains(e.target)) {
+          closeMenu();
+        }
+      });
+
+      const yearSpan = document.getElementById('year');
+      if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+    });
+  </script>
+</body>
+
+</html>
