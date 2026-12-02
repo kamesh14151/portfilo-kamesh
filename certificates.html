@@ -1197,6 +1197,8 @@
       <!-- FILTER BUTTONS -->
       <div class="filter-container reveal">
         <button class="filter-btn active" data-filter="all">All Certificates</button>
+        <button class="filter-btn" data-filter="Internshala">Internshala</button>
+        <button class="filter-btn" data-filter="Nasscom">Nasscom</button>
         <button class="filter-btn" data-filter="Infosys Springboard">Infosys</button>
         <button class="filter-btn" data-filter="HP LIFE">HP</button>
         <button class="filter-btn" data-filter="VOIS">VOIS</button>
@@ -1268,6 +1270,44 @@
     document.addEventListener('DOMContentLoaded', () => {
       // --- MANAGE YOUR CERTIFICATES HERE ---   
       const CERTIFICATES = [
+        {
+          title: "Design & Implementation of Human-Computer Interfaces",
+          issuer: "NPTEL (IIT Guwahati)",
+          category: "Certification",
+          badge: "Elite • 62%",
+          date: "Jul - Oct 2026",
+          tags: ["Jul - Oct 2026", "Score: 62%"],
+          accent: "#4e8397",
+          image: "assets/certifications/nptel.jpg",
+          skills: ["HCI", "UI/UX", "Human-Computer Interfaces"],
+          description: "12-week NPTEL Online Certification (Elite) on Design & Implementation of Human-Computer Interfaces from IIT Guwahati with a consolidated score of 62%.",
+          score: "62%",
+          details: "Online Assignments: 22.81/25, Proctored Exam: 38.25/75"
+        },
+        {
+          title: "Exploratory Data Analysis",
+          issuer: "Nasscom (FutureSkills Prime)",
+          category: "Certification",
+          badge: "Data Analysis",
+          date: "August 20, 2026",
+          tags: ["August 20, 2026"],
+          accent: "#ff8066",
+          image: "assets/certifications/nascom.jpeg",
+          skills: ["Exploratory Data Analysis", "Data Science", "Analytics"],
+          description: "Certificate of Completion for Exploratory Data Analysis, aligned to Competency Standards developed by IT-ITeS Sector Skills Council Nasscom."
+        },
+        {
+          title: "Graphic Design Internship Selection",
+          issuer: "Internshala (InAmigos Foundation)",
+          category: "Internship",
+          badge: "Selected",
+          date: "July 06, 2026",
+          tags: ["July 06, 2026"],
+          accent: "#008bc9",
+          image: "assets/certifications/intersala.jpeg",
+          skills: ["Graphic Design", "Internship", "Design"],
+          description: "Certificate of Selection for securing a Graphic Design internship at InAmigos Foundation through Internshala."
+        },
         {
           title: "Zayathon Hackathon - Top 5",
           issuer: "Zayathon",
