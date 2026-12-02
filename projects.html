@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects • AJ STUDIOZ</title>
+  <title>Projects • Portfolio</title>
   <!-- 使用提供的favicon -->
   <link rel="icon"
     href="https://z-cdn-media.chatglm.cn/files/8f17050e-c397-482c-862b-632e26cb3191_pasted_image_1759505799564.jpg?auth_key=1791041897-ed8cd9b14d1a4d9cbcec62f20e50b779-0-8db20ad0edfc1d6e96945c35f3076192">
@@ -17,7 +17,7 @@
     as="image">
   <meta name="description"
     content="Explore a collection of web projects by KAMESH RAVICHANDRAN (AJ STUDIOZ), from educational tools to real-time applications." />
-  <meta property="og:title" content="Projects • AJ STUDIOZ" />
+  <meta property="og:title" content="Projects • Portfolio" />
   <meta property="og:description" content="A collection of web projects by KAMESH RAVICHANDRAN (AJ STUDIOZ)." />
   <meta property="og:image" content="assets/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -121,7 +121,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -450,6 +450,7 @@
       transition: all var(--transition-speed);
       position: relative;
       overflow: hidden;
+      isolation: isolate;
     }
 
     .filter-btn::before {
@@ -473,10 +474,22 @@
     .filter-btn.active {
       color: white;
       border-color: transparent;
+      background: var(--gradient);
     }
 
     .filter-btn.active::before {
       opacity: 1;
+    }
+
+    [data-theme="light"] .filter-btn.active {
+      background: rgba(122, 40, 194, 0.1);
+      color: var(--font-color);
+      border-color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .filter-btn.active::before {
+      opacity: 0;
     }
 
     /* Search Bar */
@@ -534,6 +547,7 @@
       text-align: center;
       position: relative;
       padding-bottom: 15px;
+      color: var(--font-color);
     }
 
     .section-title::after {
@@ -551,163 +565,125 @@
     /* Grid Layout */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    /* Project Card Styles with RGB Glow */
-    .project-card {
-      display: flex;
-      flex-direction: column;
+    /* Project Card Styles (matching Certificates color system) */
+    .card-container {
+      width: 100%;
+      padding: 10px;
+      border-radius: 22px;
       background: var(--card-bg-color);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 0;
-      text-decoration: none;
-      color: var(--font-color);
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .project-card-image {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 12px 12px 0 0;
-      transition: transform 0.3s;
-    }
-
-    .project-card:hover .project-card-image {
-      transform: scale(1.05);
-    }
-
-    .project-card-content {
-      padding: 18px;
-      flex: 1;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
       flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.5s ease, transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease, border-color 0.35s ease;
+      box-shadow: 0 4px 20px var(--shadow-color);
     }
 
-    /* RGB Glow Animation */
-    .project-card {
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    .project-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--primary-color);
-      box-shadow: 0 0 20px rgba(138, 43, 226, 0.4);
-      color: white;
-    }
-
-    /* Subtle RGB border animation on hover */
-    .project-card:hover {
-      animation: neonPulse 2s infinite alternate;
-    }
-
-    @keyframes neonPulse {
-      from {
-        border-color: var(--primary-color);
-        box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
-      }
-
-      to {
-        border-color: var(--accent-color);
-        box-shadow: 0 0 20px rgba(100, 255, 218, 0.3);
-      }
-    }
-
-    .project-card::before {
+    .card-container::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
+      height: 3px;
       background: var(--gradient);
-      opacity: 0;
-      z-index: -1;
-      transition: opacity 0.3s;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
     }
 
-    .project-card:hover::before {
-      opacity: 0.1;
+    .card-container:hover::before {
+      transform: scaleX(1);
     }
 
-    .project-card .thumb {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 20px;
-      background: rgba(138, 43, 226, 0.2);
-      color: var(--primary-color);
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      transition: color 0.3s, background 0.3s;
+    .card-container:hover {
+      transform: translateY(-6px);
+      border-color: rgba(138, 43, 226, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
-    .project-card:hover .thumb {
-      background: rgba(255, 255, 255, 0.2);
-      color: white;
+    [data-theme="light"] .card-container:hover {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
     }
 
-    .project-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
+    .card-container:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 3px;
+    }
+
+    .title-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 8px 12px;
+      color: var(--font-color);
+      min-width: 0;
+    }
+
+    .title-card p {
+      font-size: 12px;
       font-weight: 700;
-      transition: color 0.3s;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+      color: var(--font-color);
+      transition: color 0.25s ease;
     }
 
-    .project-card:hover h3 {
+    .card-container:hover .title-card p {
       color: var(--accent-color);
     }
 
-    .project-card p {
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-      opacity: 0.8;
-      transition: opacity 0.3s;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+    [data-theme="light"] .card-container:hover .title-card p {
+      color: var(--primary-color);
+    }
+
+    .aj-logo {
+      width: 27px;
+      height: 27px;
+      object-fit: cover;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .card-content {
+      width: 100%;
+      background: transparent;
+      border-radius: 14px;
+      padding: 0;
       overflow: hidden;
     }
 
-    .project-card:hover p {
-      opacity: 1;
+    .project-image {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--bg-secondary-color);
+      transition: transform 0.4s ease;
     }
 
-    .project-card .tech-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
+    .card-container:hover .project-image {
+      transform: scale(1.03);
     }
 
-    .project-card .tech-tag {
+    .modal .view-project {
       display: inline-block;
-      padding: 3px 10px;
-      border-radius: 50px;
-      background: rgba(138, 43, 226, 0.1);
-      border: 1px solid rgba(138, 43, 226, 0.2);
-      color: var(--font-color);
-      font-size: 0.7rem;
-      font-weight: 500;
-      transition: all 0.3s;
-    }
-
-    .project-card:hover .tech-tag {
-      background: var(--primary-color);
-      border-color: transparent;
-      color: white;
-    }
-
-    .project-card .view-project {
-      display: inline-block;
-      margin-top: 16px;
+      margin-top: 8px;
       padding: 10px 20px;
       background: var(--gradient);
       color: white;
@@ -718,7 +694,7 @@
       text-align: center;
     }
 
-    .project-card .view-project:hover {
+    .modal .view-project:hover {
       transform: translateY(-3px);
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
     }
@@ -920,7 +896,16 @@
     }
 
     /* Responsive Styles */
+    @media (max-width: 1100px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .navlinks-desktop {
         display: none;
       }
@@ -997,7 +982,7 @@
         font-size: 12pt;
       }
 
-      .project-card {
+      .card-container {
         break-inside: avoid;
         border: 1px solid #ddd;
       }
@@ -1025,7 +1010,7 @@
         <img
           src="https://z-cdn-media.chatglm.cn/files/8f17050e-c397-482c-862b-632e26cb3191_pasted_image_1759505799564.jpg?auth_key=1791041897-ed8cd9b14d1a4d9cbcec62f20e50b779-0-8db20ad0edfc1d6e96945c35f3076192"
           alt="AJ STUDIOZ Logo" loading="lazy" onerror="this.style.display='none'">
-        <div class="wordmark"><span>AJ STUDIOZ</span><small>KAMESH&nbsp;RAVICHANDRAN</small></div>
+        <div class="wordmark"><span>KAMESH&nbsp;RAVICHANDRAN'S</span><small>PORTFOLIO</small></div>
       </a>
       <div class="navlinks-desktop">
         <a href="index.html">Home</a>
@@ -1126,7 +1111,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div class="small">© <span id="year"></span> AJ STUDIOZ • Designed & Developed with ❤️ by KAMESH RAVICHANDRAN
+      <div class="small">© <span id="year"></span> Portfolio • Designed & Developed with ❤️ by KAMESH RAVICHANDRAN
       </div>
       <div class="social-icons">
         <a href="https://github.com/kamesh14151" target="_blank" rel="noopener" aria-label="GitHub">
@@ -1164,7 +1149,7 @@
           description: "A professional, multi-page business website designed for a transport company, featuring service details and contact information.",
           link: "https://mvk-transports.vercel.app/",
           tags: ["HTML", "CSS", "JavaScript", "Business", "Multi-page"],
-          image: "mvk-transports-vercel-app-1024x768desktop-0c37c6 (1).png"
+          image: "assets/projects/mvk-transports-vercel-app-1024x768desktop-0c37c6 (1).png"
         },
         {
           category: "Web Tool",
@@ -1180,7 +1165,7 @@
           description: "Advanced AI chat assistant featuring intelligent tools, voice chat, image generation, and real-time search.",
           link: "https://chat.tomoacademy.site",
           tags: ["AI", "Chat", "Voice", "Image Generation", "Search"],
-          image: "tomo-chat-web.jpeg"
+          image: "assets/projects/tomo-chat-web.jpeg"
         },
         {
           category: "AI Tool",
@@ -1188,7 +1173,7 @@
           description: "Intelligent AI research companion delivering fast, accurate search tailored for comprehensive research requirements.",
           link: "https://www.meow.ajstudioz.co.in/",
           tags: ["AI", "Search", "Research"],
-          image: "meow-ajstudioz-co-in-1024x768desktop-052090 (1).png"
+          image: "assets/projects/meow-ajstudioz-co-in-1024x768desktop-052090 (1).png"
         },
         {
           category: "Education",
@@ -1196,7 +1181,7 @@
           description: "Beginner-friendly educational platform with free C programming, statistics, and data visualization tutorials in Tamil and English.",
           link: "https://tomoacademy.site",
           tags: ["Education", "C Programming", "Statistics", "Tamil", "Videos"],
-          image: "tomo-academy-gb8o-vercel-app-1024x768desktop-c714b6.png"
+          image: "assets/projects/tomo-academy-gb8o-vercel-app-1024x768desktop-c714b6.png"
         },
         {
           category: "Development Tool",
@@ -1204,7 +1189,7 @@
           description: "Professional online tool for testing and debugging API requests with cURL commands, request history, and response viewing.",
           link: "https://curl.ajstudioz.co.in",
           tags: ["API", "Testing", "cURL", "Developer Tool"],
-          image: "v0-aj-studioz-curl-tester-vercel-app-1024x768desktop-d5d1b9.png"
+          image: "assets/projects/v0-aj-studioz-curl-tester-vercel-app-1024x768desktop-d5d1b9.png"
         },
         {
           category: "AI Tool",
@@ -1212,7 +1197,7 @@
           description: "Free AI chat with multiple models for summaries, code generation, design, research, and deep thinking conversations.",
           link: "https://www.meowchat.ajstudioz.co.in/",
           tags: ["AI", "Chat", "Code", "Design", "Research"],
-          image: "meowchat-ajstudioz-co-in-1024x768desktop-ebe418.png"
+          image: "assets/projects/meowchat-ajstudioz-co-in-1024x768desktop-ebe418.png"
         },
         {
           category: "Business",
@@ -1220,7 +1205,7 @@
           description: "Modern networking tool for creating premium digital profiles with NFC sharing, custom domains, and real-time analytics.",
           link: "https://tomo-business.vercel.app/",
           tags: ["NFC", "Digital Card", "Business", "QR", "Networking"],
-          image: "tomo-business-vercel-app-1024x768desktop-4a9161.png"
+          image: "assets/projects/tomo-business-vercel-app-1024x768desktop-4a9161.png"
         },
         {
           category: "Web Tool",
@@ -1228,7 +1213,7 @@
           description: "Professional document formatter converting plain text or Markdown to styled documents with PDF/DOCX export.",
           link: "https://doc.tomoacademy.site/",
           tags: ["Markdown", "PDF", "DOCX", "Formatting", "Documents"],
-          image: "tomo-meow-studio-vercel-app-1024x768desktop-478946.png"
+          image: "assets/projects/tomo-meow-studio-vercel-app-1024x768desktop-478946.png"
         }
       ];
 
@@ -1352,51 +1337,38 @@
 
         projectsToRender.forEach((project, i) => {
           const card = document.createElement('div');
-          card.className = "project-card reveal";
+          card.className = "card-container reveal";
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Open details for ${project.title}`);
 
           // Determine image source
-          const imageSrc = project.image || 'https://via.placeholder.com/400x200/8A2BE2/ffffff?text=' + encodeURIComponent(project.title);
+          const imageSrc = project.image || 'https://via.placeholder.com/400x250/8A2BE2/ffffff?text=' + encodeURIComponent(project.title);
 
           card.innerHTML = `
-            <img src="${imageSrc}" alt="${project.title}" class="project-card-image" loading="lazy" onerror="this.src='https://via.placeholder.com/400x200/8A2BE2/ffffff?text=Project+Image'">
-            <div class="project-card-content">
-              <div class="thumb">${project.category}</div>
-              <h3>${project.title}</h3>
-              <p>${project.description}</p>
-              <div class="tech-tags">
-                ${project.tags.map(tag => `<span class="tech-tag">${tag}</span>`).join('')}
-              </div>
-              <a href="${project.link}" target="_blank" rel="noopener" class="view-project" data-index="${PROJECTS.indexOf(project)}">
-                View Project <i class="fa-solid fa-arrow-right"></i>
-              </a>
+            <div class="title-card">
+              <p title="${project.title}">${project.title}</p>
+              <img src="assets/logo/AJ.jpg" alt="AJ STUDIOZ Logo" class="aj-logo">
+            </div>
+            <div class="card-content">
+              <img class="project-image" src="${imageSrc}" alt="${project.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x250/8A2BE2/ffffff?text=Project+Image'">
             </div>
           `;
-          card.style.transitionDelay = `${i * 0.1}s`;
           projectsGrid.appendChild(card);
         });
 
         // Re-observe new elements
         observeRevealElements();
 
-        // Add event listeners to view project buttons
-        document.querySelectorAll('.view-project').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation(); // 阻止事件冒泡，防止触发卡片的点击事件
-            // 直接跳转到项目链接，不需要打开模态框
-            const link = btn.getAttribute('href');
-            window.open(link, '_blank', 'noopener');
-          });
-        });
-
-        // 添加项目卡片点击事件（用于打开模态框）
-        document.querySelectorAll('.project-card').forEach((card, index) => {
-          card.addEventListener('click', (e) => {
-            // 如果点击的是按钮或者按钮内的元素，则不触发模态框
-            if (e.target.closest('.view-project')) {
-              return;
+        // Open modal on card click or keyboard activation
+        document.querySelectorAll('.card-container').forEach((card, index) => {
+          const triggerOpen = () => openProjectModal(PROJECTS.indexOf(projectsToRender[index]));
+          card.addEventListener('click', triggerOpen);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              triggerOpen();
             }
-            // 否则，打开模态框
-            openProjectModal(PROJECTS.indexOf(projectsToRender[index]));
           });
         });
       }
