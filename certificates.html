@@ -117,7 +117,7 @@
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -516,6 +516,7 @@
       transition: all 0.3s;
       position: relative;
       overflow: hidden;
+      isolation: isolate;
     }
 
     .filter-btn::before {
@@ -539,72 +540,80 @@
     .filter-btn.active {
       color: white;
       border-color: transparent;
+      background: var(--gradient);
     }
 
     .filter-btn.active::before {
       opacity: 1;
     }
 
+    [data-theme="light"] .filter-btn.active {
+      background: rgba(122, 40, 194, 0.1);
+      color: var(--font-color);
+      border-color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .filter-btn.active::before {
+      opacity: 0;
+    }
+
     /* --- CERTIFICATE GRID & CARDS --- */
     section {
-      padding: 80px 0;
+      padding: 60px 0;
       position: relative;
       z-index: 2;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
     }
 
-    /* Professional Certificate Card Styles */
+    /* Compact Cutout Certificate Card Styles */
     .cert-card {
-      background: var(--card-bg-color);
-      border-radius: 16px;
-      box-shadow: 0 4px 20px var(--shadow-color);
+      --card-accent: #c34a36;
+      --card-surface: #181826;
+      --card-radius: 22px;
+      --card-padding: 11px;
+      --cutout-radius: 14px;
+
+      background: var(--card-surface);
+      border-radius: var(--card-radius);
+      padding: var(--card-padding);
+      box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.38);
       text-decoration: none;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: opacity 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       color: var(--font-color);
       border: 1px solid var(--border-color);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      gap: 0.55rem;
       position: relative;
       opacity: 0;
       transform: translateY(30px);
     }
 
-    .cert-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: var(--gradient);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s ease;
-    }
-
-    .cert-card:hover::before {
-      transform: scaleX(1);
+    [data-theme="light"] .cert-card {
+      --card-surface: #ffffff;
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.14);
     }
 
     .cert-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      transform: translateY(-6px);
+      border-color: var(--card-accent);
+      box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] .cert-card:hover {
+      box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.2);
     }
 
     .cert-card-img-container {
       background-color: var(--bg-secondary-color);
       aspect-ratio: 16 / 9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: calc(var(--card-radius) - var(--card-padding));
       overflow: hidden;
       position: relative;
     }
@@ -612,75 +621,159 @@
     .cert-card-img {
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
-      transition: transform 0.5s ease;
+      transition: transform 0.35s ease;
     }
 
     .cert-card:hover .cert-card-img {
-      transform: scale(1.05);
+      transform: scale(1.07);
     }
 
-    .cert-card-content {
-      padding: 24px;
-      flex-grow: 1;
+    .cert-category {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      margin: 0;
+      padding: 0.42em 0.9em;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--font-color);
+      background-color: var(--card-surface);
+      border-bottom-right-radius: var(--cutout-radius);
+    }
+
+    .cert-category::before,
+    .cert-category::after {
+      content: "";
+      position: absolute;
+      width: var(--cutout-radius);
+      height: var(--cutout-radius);
+      background-color: var(--card-surface);
+      -webkit-mask-image: radial-gradient(
+        circle at 100% 100%,
+        transparent var(--cutout-radius),
+        #000 calc(var(--cutout-radius) + 1px)
+      );
+      mask-image: radial-gradient(
+        circle at 100% 100%,
+        transparent var(--cutout-radius),
+        #000 calc(var(--cutout-radius) + 1px)
+      );
+      pointer-events: none;
+    }
+
+    .cert-category::before {
+      top: 0;
+      left: 100%;
+    }
+
+    .cert-category::after {
+      top: 100%;
+      left: 0;
+    }
+
+    .cert-title-row {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.15rem;
+      min-width: 0;
     }
 
     .cert-card h3 {
-      margin-bottom: 12px;
-      font-size: 1.4rem;
+      margin: 0;
+      font-size: 0.98rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.25;
       color: var(--font-color);
-      transition: color 0.3s;
+      transition: color 0.25s ease;
+      min-width: 0;
     }
 
     .cert-card:hover h3 {
-      color: var(--primary-color);
+      color: var(--card-accent);
     }
 
-    .cert-card p {
-      opacity: 0.8;
-      margin-bottom: 1rem;
+    .cert-badge {
+      padding: 0.3em 0.75em;
+      border-radius: 999px;
+      background-color: var(--card-accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .cert-card .issuer {
+    .cert-issuer {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--font-color);
+      opacity: 0.82;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .cert-issuer strong {
+      color: var(--font-color);
+      font-weight: 700;
+    }
+
+    .cert-tag-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0;
+      padding: 0.15rem 0;
+    }
+
+    .cert-tag {
+      padding: 0.32em 0.75em;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-color);
+      color: var(--font-color);
+      font-size: 0.68rem;
       font-weight: 600;
-      color: var(--primary-color);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
+      line-height: 1.2;
     }
 
-    .cert-card .cert-date {
-      font-size: 0.85rem;
-      opacity: 0.6;
-      margin-top: auto;
-      padding-top: 16px;
-    }
-
-    .cert-card-footer {
-      margin-top: 1rem;
+    [data-theme="light"] .cert-tag {
+      background: #f1f1f4;
+      border-color: rgba(0, 0, 0, 0.08);
     }
 
     .view-cert-btn {
-      display: inline-block;
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
       width: 100%;
-      text-align: center;
-      background: var(--gradient);
-      color: white;
+      padding: 0.72em 0.9em;
+      border-radius: 999px;
+      background-color: var(--card-accent);
+      color: #ffffff;
       border: none;
-      padding: 12px 20px;
-      border-radius: 8px;
+      font-size: 0.82rem;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.3s;
+      transition: filter 0.25s ease, transform 0.25s ease;
     }
 
     .view-cert-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      filter: brightness(1.1);
+      transform: translateY(-1px);
     }
 
     /* --- MODAL (POP-UP) STYLES --- */
@@ -691,11 +784,14 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.9);
+      background: rgba(0, 0, 0, 0.92);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 14px;
       opacity: 0;
       visibility: hidden;
       transition: all 0.3s;
@@ -709,13 +805,17 @@
 
     .modal-content {
       position: relative;
-      max-width: 90%;
-      max-height: 90%;
-      transform: scale(0.9);
+      max-width: 92vw;
+      max-height: 82vh;
+      display: flex;
+      transform: scale(0.95);
       transition: transform 0.3s;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      border-radius: 14px;
+      overflow: auto;
+      background: rgba(20, 20, 32, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
     }
 
     .modal.active .modal-content {
@@ -723,47 +823,53 @@
     }
 
     .modal-img {
+      display: block;
+      margin: auto;
+      flex-shrink: 0;
       width: auto;
       height: auto;
-      max-width: 100%;
-      max-height: 100%;
+      max-width: calc(92vw - 24px);
+      max-height: calc(82vh - 24px);
       object-fit: contain;
       border-radius: 8px;
-      transition: transform 0.3s;
+      transition: max-width 0.2s ease, max-height 0.2s ease;
     }
 
     .modal-close {
       position: absolute;
-      top: 15px;
-      right: 15px;
+      top: 18px;
+      right: 18px;
       color: white;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: bold;
       cursor: pointer;
-      background: rgba(0, 0, 0, 0.7);
-      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 50%;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: all 0.3s;
-      z-index: 2001;
+      z-index: 2002;
     }
 
     .modal-close:hover {
-      background: var(--accent-color);
+      background: var(--primary-color);
+      border-color: transparent;
       transform: rotate(90deg);
     }
 
     .modal-actions {
-      position: absolute;
-      bottom: 15px;
-      right: 15px;
       display: flex;
+      align-items: center;
       gap: 10px;
-      z-index: 2001;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(24, 24, 38, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 2002;
     }
 
     .modal-btn {
@@ -906,6 +1012,12 @@
     }
 
     /* Responsive Styles */
+    @media (max-width: 1080px) {
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 850px) {
       .navlinks-desktop {
         display: none;
@@ -944,11 +1056,17 @@
       }
 
       .grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       h1 {
         font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1099,22 +1217,22 @@
 
   <!-- MODAL (POP-UP) HTML STRUCTURE -->
   <div class="modal" id="cert-modal">
+    <button class="modal-close" id="modal-close-btn" aria-label="Close certificate preview">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
     <div class="modal-content">
-      <button class="modal-close" id="modal-close-btn">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
       <img src="" alt="Certificate Preview" class="modal-img" id="modal-img">
-      <div class="modal-actions">
-        <button class="modal-btn" id="zoom-in-btn" title="Zoom In">
-          <i class="fa-solid fa-magnifying-glass-plus"></i>
-        </button>
-        <button class="modal-btn" id="zoom-out-btn" title="Zoom Out">
-          <i class="fa-solid fa-magnifying-glass-minus"></i>
-        </button>
-        <button class="modal-btn" id="download-btn" title="Download">
-          <i class="fa-solid fa-download"></i>
-        </button>
-      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn" id="zoom-in-btn" title="Zoom In">
+        <i class="fa-solid fa-magnifying-glass-plus"></i>
+      </button>
+      <button class="modal-btn" id="zoom-out-btn" title="Zoom Out">
+        <i class="fa-solid fa-magnifying-glass-minus"></i>
+      </button>
+      <button class="modal-btn" id="download-btn" title="Download">
+        <i class="fa-solid fa-download"></i>
+      </button>
     </div>
   </div>
 
@@ -1155,7 +1273,11 @@
         {
           title: "Zayathon Hackathon - Top 5",
           issuer: "Zayathon",
+          category: "Events",
+          badge: "Top 5",
           date: "February 14, 2026",
+          tags: ["February 14, 2026"],
+          accent: "#c34a36",
           image: "assets/certifications/20260214_141816.jpg",
           skills: ["Hackathon", "Problem Solving", "Innovation"],
           description: "Awarded for achieving a Top 5 position in the Zayathon Hackathon for the project Tomo Multi AI Chat App."
@@ -1163,7 +1285,11 @@
         {
           title: "Basics of Python",
           issuer: "Infosys Springboard",
+          category: "Certification",
+          badge: "Python",
           date: "Issued on August 15, 2025",
+          tags: ["August 15, 2025"],
+          accent: "#4e8397",
           image: "assets/certifications/infosys-python.jpg",
           skills: ["Python", "Programming", "Development"],
           description: "Comprehensive course covering Python fundamentals, data structures, and basic programming concepts."
@@ -1171,7 +1297,11 @@
         {
           title: "Circular Economy",
           issuer: "HP LIFE",
+          category: "Certification",
+          badge: "HP LIFE",
           date: "Issued on August 20, 2025",
+          tags: ["August 20, 2025"],
+          accent: "#ff8066",
           image: "assets/certifications/hp-circular-economy.jpg",
           skills: ["Sustainability", "Business", "Economics"],
           description: "Course on implementing circular economy principles in business for sustainable growth."
@@ -1179,7 +1309,11 @@
         {
           title: "Phishing Attacks",
           issuer: "VOIS (Vodafone Idea Foundation)",
+          category: "Certification",
+          badge: "Cybersecurity",
           date: "Issued on July 17, 2025",
+          tags: ["July 17, 2025"],
+          accent: "#008bc9",
           image: "assets/certifications/vois-phishing.jpg",
           skills: ["Cybersecurity", "Phishing", "Security Awareness"],
           description: "Training on identifying, preventing, and responding to phishing attacks in organizational settings."
@@ -1187,7 +1321,11 @@
         {
           title: "Student Member",
           issuer: "The Indian Society for Technical Education (ISTE)",
+          category: "Membership",
+          badge: "ISTE",
           date: "Duration: 2025 - 2029",
+          tags: ["2025 - 2029"],
+          accent: "#c34a36",
           image: "assets/certifications/iste-membership.jpg",
           skills: ["Professional Development", "Networking", "Technical Education"],
           description: "Membership recognition for involvement and contribution to technical education and professional development."
@@ -1195,7 +1333,11 @@
         {
           title: "Design Thinking - A Primer",
           issuer: "NPTEL (IIT Madras)",
+          category: "Certification",
+          badge: "56%",
           date: "Jul - Aug 2025",
+          tags: ["Jul - Aug 2025", "Score: 56%"],
+          accent: "#4e8397",
           image: "assets/certifications/nptel-certificate.jpg",
           description: "A comprehensive course on Design Thinking principles and methodologies, covering the fundamentals of human-centered design and innovation.",
           score: "56%",
@@ -1204,7 +1346,11 @@
         {
           title: "Responsive Web Design",
           issuer: "freeCodeCamp",
+          category: "Certification",
+          badge: "Web Design",
           date: "Issued on 2025",
+          tags: ["2025"],
+          accent: "#ff8066",
           image: "assets/certifications/freecodecamp.jpeg",
           skills: ["HTML", "CSS", "Responsive Design", "Web Development"],
           description: "Certification covering HTML5, CSS3, responsive design principles, CSS Flexbox, CSS Grid, and modern web development best practices."
@@ -1251,31 +1397,32 @@
         }
 
         certsToRender.forEach((cert, index) => {
-          const card = document.createElement('div');
+          const card = document.createElement('article');
           card.className = "cert-card reveal";
-
-          // Add score information if available
-          let scoreInfo = '';
-          if (cert.score) {
-            scoreInfo = `<p><strong>Score:</strong> ${cert.score}</p>`;
+          if (cert.accent) {
+            card.style.setProperty('--card-accent', cert.accent);
           }
+
+          const tagsMarkup = (cert.tags || [cert.date])
+            .map(tag => `<li class="cert-tag">${tag}</li>`)
+            .join('');
 
           card.innerHTML = `
             <div class="cert-card-img-container">
-                <img src="${cert.image}" alt="${cert.title} Certificate Thumbnail" class="cert-card-img" loading="lazy" 
-                     onerror="this.src='https://via.placeholder.com/800x600?text=Image+Not+Available'">
+              <p class="cert-category">${cert.category || 'Certification'}</p>
+              <img src="${cert.image}" alt="${cert.title} Certificate" class="cert-card-img" loading="lazy"
+                   onerror="this.src='https://via.placeholder.com/800x450?text=Image+Not+Available'">
             </div>
-            <div class="cert-card-content">
-                <h3>${cert.title}</h3>
-                <p>Issued by <span class="issuer">${cert.issuer}</span></p>
-                ${scoreInfo}
-                <div class="cert-card-footer">
-                    <p class="cert-date">${cert.date}</p>
-                    <button class="view-cert-btn" data-index="${index}">View Certificate</button>
-                </div>
+            <div class="cert-title-row">
+              <h3>${cert.title}</h3>
+              <span class="cert-badge">${cert.badge || 'Verified'}</span>
             </div>
+            <p class="cert-issuer">Issued by <strong>${cert.issuer}</strong></p>
+            <ul class="cert-tag-list">
+              ${tagsMarkup}
+            </ul>
+            <button type="button" class="view-cert-btn" data-index="${index}">View Certificate</button>
           `;
-          card.style.transitionDelay = `${index * 0.1}s`;
           certsGrid.appendChild(card);
         });
 
@@ -1297,13 +1444,18 @@
       // MODAL FUNCTIONALITY
       let currentZoom = 1;
 
+      function applyModalZoom() {
+        modalImg.style.maxWidth = `calc((92vw - 24px) * ${currentZoom})`;
+        modalImg.style.maxHeight = `calc((82vh - 24px) * ${currentZoom})`;
+      }
+
       function openCertificateModal(cert) {
         modalImg.src = cert.image;
         modalImg.alt = `${cert.title} Certificate`;
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
         currentZoom = 1;
-        modalImg.style.transform = `scale(${currentZoom})`;
+        applyModalZoom();
 
         // Set download attributes
         downloadBtn.setAttribute('download', `${cert.title.replace(/\s+/g, '_')}_Certificate.jpg`);
@@ -1316,24 +1468,28 @@
 
       modalCloseBtn.addEventListener('click', closeCertificateModal);
 
-      // Close modal when clicking outside
+      // Close modal when clicking outside or pressing Escape
       modal.addEventListener('click', (e) => {
         if (e.target === modal) {
           closeCertificateModal();
         }
       });
 
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeCertificateModal();
+        }
+      });
+
       // Zoom functionality
       zoomInBtn.addEventListener('click', () => {
-        currentZoom += 0.2;
-        if (currentZoom > 3) currentZoom = 3;
-        modalImg.style.transform = `scale(${currentZoom})`;
+        currentZoom = Math.min(3, +(currentZoom + 0.2).toFixed(1));
+        applyModalZoom();
       });
 
       zoomOutBtn.addEventListener('click', () => {
-        currentZoom -= 0.2;
-        if (currentZoom < 0.5) currentZoom = 0.5;
-        modalImg.style.transform = `scale(${currentZoom})`;
+        currentZoom = Math.max(0.5, +(currentZoom - 0.2).toFixed(1));
+        applyModalZoom();
       });
 
       // Download functionality
@@ -1462,7 +1618,9 @@
         const filteredCertificates = CERTIFICATES.filter(cert =>
           cert.title.toLowerCase().includes(searchTerm) ||
           cert.issuer.toLowerCase().includes(searchTerm) ||
-          cert.skills.some(skill => skill.toLowerCase().includes(searchTerm)) ||
+          (cert.category && cert.category.toLowerCase().includes(searchTerm)) ||
+          (cert.badge && cert.badge.toLowerCase().includes(searchTerm)) ||
+          (cert.skills || []).some(skill => skill.toLowerCase().includes(searchTerm)) ||
           cert.description.toLowerCase().includes(searchTerm)
         );
 
